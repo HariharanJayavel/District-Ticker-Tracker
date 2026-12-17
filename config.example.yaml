@@ -1,0 +1,27 @@
+# Copy this file to config.yaml and edit. Secrets (Telegram token etc.) go in .env, never here.
+
+settings:
+  interval_seconds: 180      # check every 3 minutes
+  jitter_seconds: 15
+  state_file: state.json     # remembers what you were already told
+  alert_after_failures: 3    # get a warning if a site keeps failing (blocked, layout changed)
+
+notifiers:
+  - type: telegram           # needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env
+  # - type: ntfy             # needs NTFY_TOPIC
+  # - type: discord          # needs DISCORD_WEBHOOK_URL
+  # - type: console          # just print (good for testing)
+
+watches:
+  - name: Dune at my theatres
+    movie: "Dune Part Three"      # any movie
+    city: chennai                    # any city the sites cover
+    providers: [district, bookmyshow]
+    theatres: ["PVR Palazzo", "AGS Villivakkam"]   # partial names; leave empty for ANY theatre
+    dates: []                        # e.g. ["2026-12-19"]; empty = any date
+    languages: []                    # e.g. [Tamil]; empty = any
+    formats: []                      # e.g. [IMAX, 3D]; empty = any
+    min_seats: 2                     # only alert if at least this many seats are left
+    seat_alert: 5                    # also alert when seats are RELEASED on a show already on sale (+5 or more); 0 = off
+    # urls:                          # optional: pin an exact page instead of auto-discovery
+    #   district: https://www.district.in/movies/<slug>-movie-tickets-in-<city>-MV123456
